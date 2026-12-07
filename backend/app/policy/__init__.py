@@ -14,5 +14,5 @@ exists to produce it.
 ``POST /policy-rules/test`` dry-runs a candidate against the last 20
 ``policy_decision_recorded`` audit snapshots. It persists nothing.
 
-Owner: Udhav (``WORK_DIVISION.md``). Required reviewer on any change here.
+Owner: Udhav. Required reviewer on any change here.
 """

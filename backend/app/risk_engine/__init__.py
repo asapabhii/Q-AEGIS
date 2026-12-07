@@ -27,5 +27,5 @@ Recomputes run both on a periodic schedule and off the Redis Streams bus
 document from its latest snapshot with a fresh wall-clock, and a ``risk.trigger``
 re-scores one document immediately.
 
-Owner: Abhinav (``WORK_DIVISION.md``).
+Owner: Abhinav.
 """

@@ -531,7 +531,7 @@ Each of these differs from the CIA-I Section 4 dictionary on purpose.
    `PUBLIC` and already serialises that way in the live `/classify` response.
    Matching it keeps exactly one representation across the API and the database
    instead of a mapping layer between them. That module belongs to the classifier
-   owner (`WORK_DIVISION.md`), so the alternative would have meant editing
+   owner, so the alternative would have meant editing
    another owner's module and its tests to satisfy a casing preference. If
    lowercase is preferred, it changes in `labels.py` and in the enum here in the
    same pull request.

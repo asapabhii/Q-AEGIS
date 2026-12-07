@@ -44,7 +44,7 @@ def require_database_url() -> str:
             f"{DATABASE_URL_ENV_VAR} is not set. This code path requires the "
             "database (SPEC.md Section 5). Copy .env.example to .env and set it, "
             "and start the local stack with `cd infra && docker compose up -d`. "
-            "See docs/LOCAL_DEV.md."
+            "See README.md."
         )
     return url
 

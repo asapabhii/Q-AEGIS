@@ -68,7 +68,7 @@ def test_the_refusal_names_the_variable_to_set(
 
     message = str(exc_info.value)
     assert DATABASE_URL_ENV_VAR in message
-    assert "docs/LOCAL_DEV.md" in message
+    assert "README.md" in message
 
 
 def test_engines_are_reused_per_url(migrated_scratch_engine: Engine) -> None:

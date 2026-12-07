@@ -111,6 +111,13 @@ def _clear_settings_cache(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     # and fast (no model download). The real fastembed model is exercised only by
     # the opt-in test gated on RUN_REAL_EMBED_TESTS.
     monkeypatch.setenv("RAG_EMBEDDING_BACKEND", "deterministic")
+    # Host .env activates the real Claude agent backend for the live stack. The
+    # orchestration tests assert the deterministic scorers' exact scores and
+    # rationales (and monkeypatch SCORERS), so an inherited "anthropic" backend
+    # makes every agent fail-safe to minimum trust and the suite red through no
+    # fault of the code. Tests that need the real backend opt in explicitly
+    # (tests/test_agents_llm.py sets AGENT_LLM_BACKEND itself).
+    monkeypatch.setenv("AGENT_LLM_BACKEND", "deterministic")
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()

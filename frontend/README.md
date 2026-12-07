@@ -32,9 +32,9 @@ Component and API client unit tests are written in TypeScript (`src/**/*.test.{t
 The frontend reads one environment variable:
 
 - `NEXT_PUBLIC_API_URL`: The base URL of the backend API.
-  - **Default**: `http://127.0.0.1:8000`
+  - **Default**: empty, so the browser calls same-origin `/api/*` and the Next dev server proxies it to the HTTPS backend at `https://127.0.0.1:8443` (`API_PROXY_TARGET` overrides). Set it only to bypass the proxy.
   - **Why `127.0.0.1` rather than `localhost`**: Always use `127.0.0.1`. On Windows, `localhost` resolves to IPv6 (`::1`) first while local services and containers bind on IPv4, resulting in timeouts or connection hangs rather than clean, fast connections.
-  - **Security & Overrides**: Do not commit real endpoints, credentials, or keys. Local overrides belong in `frontend/.env.local` (covered by `frontend/.gitignore` via `.env*`), as Next.js only reads environment files from `frontend/` and ignores the root `.env` (see `docs/LOCAL_DEV.md`).
+  - **Security & Overrides**: Do not commit real endpoints, credentials, or keys. Local overrides belong in `frontend/.env.local` (covered by `frontend/.gitignore` via `.env*`), as Next.js only reads environment files from `frontend/` and ignores the root `.env` (see the root `README.md`).
 
 ## Architecture Constraints (AGENTS.md)
 
