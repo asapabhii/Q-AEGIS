@@ -5,7 +5,7 @@ nodes with multi-hop relationships. Attack-path queries are Cypher, not SQL
 joins. Application-level links use ``documents.id`` as a property; there is no
 FK into Postgres (see ``docs/data-dictionary.md``).
 
-Owner: Abhinav (``WORK_DIVISION.md``).
+Owner: Abhinav.
 """
 
 from app.graph.client import (

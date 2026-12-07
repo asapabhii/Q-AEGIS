@@ -12,7 +12,7 @@ A single agent failure or timeout is captured in graph checkpoint state and
 reflected in that agent's output with a minimum-trust fail-safe score, so
 consensus never sees a silent omission.
 
-Owner: Abhinav (``WORK_DIVISION.md``).
+Owner: Abhinav.
 """
 
 from app.agents.features import AccessFeatures

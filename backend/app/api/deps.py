@@ -31,12 +31,21 @@ _current_user_id: ContextVar[UUID | None] = ContextVar(
 
 
 def get_db_session() -> Iterator[Session]:
-    """Yield a session whose transaction spans the whole request."""
+    """Yield a session whose transaction spans the whole request.
+
+    ``scope="function"`` matters: by default FastAPI tears a yield-dependency
+    down AFTER the response is sent, so ``session.commit()`` could run after the
+    client already received 201. A client that immediately reads what it just
+    wrote (register -> upload, create -> GET) would then intermittently see 404
+    against a row that IS committed a moment later. Function scope commits
+    before the response goes out, which makes every write visible to the very
+    next request.
+    """
     with session_scope() as session:
         yield session
 
 
-DbSession = Annotated[Session, Depends(get_db_session)]
+DbSession = Annotated[Session, Depends(get_db_session, scope="function")]
 
 
 def _user_from_bearer(session: Session, authorization: str | None) -> User | None:
@@ -155,7 +164,7 @@ def resolve_seeded_actor(session: Session, role: UserRole) -> User:
             detail=(
                 f"No user exists with role '{role.value}', so this request cannot "
                 "be attributed to an actor. Seed the development accounts with "
-                "`python -m app.db.seed` (see docs/LOCAL_DEV.md)."
+                "`python -m app.db.seed` (see README.md)."
             ),
         )
     return actor

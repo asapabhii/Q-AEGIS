@@ -1,6 +1,6 @@
 # Code owners for Q-AEGIS Shield.
 #
-# Mirrors the required-reviewer rule in AGENTS.md and WORK_DIVISION.md: the three
+# Mirrors the required-reviewer rule in AGENTS.md: the three
 # highest-consequence modules require Udhav's review regardless of who authored
 # the change, and the frontend is Sukhmani's.
 #

@@ -18,5 +18,5 @@ whose ``agent_outputs`` produced it.
 Ambiguity resolves toward less trust, never more: a missing agent produces no
 score, not a default of 1.0.
 
-Owner: Abhinav (``WORK_DIVISION.md``).
+Owner: Abhinav.
 """
